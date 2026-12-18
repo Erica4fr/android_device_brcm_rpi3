@@ -57,3 +57,9 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/debug/init.debuglog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.debuglog.rc \
     $(DEVICE_PATH)/debug/debuglog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/debuglog.sh \
     $(DEVICE_PATH)/debug/init.adbnet.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.adbnet.rc
+
+# Trusted adb key for userdebug builds, kept out of the tree: build with
+# RPI_ADB_KEYS=<path to adbkey.pub> so that computer skips the on-screen prompt.
+ifneq ($(RPI_ADB_KEYS),)
+PRODUCT_ADB_KEYS := $(RPI_ADB_KEYS)
+endif
