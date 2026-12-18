@@ -1,1 +1,1 @@
-console=serial0,115200 no_console_suspend root=/dev/ram0 elevator=deadline rootwait spidev.bufsiz=65536 androidboot.hardware=rpi3 androidboot.selinux=permissive cma=320M
+console=serial0,115200 no_console_suspend root=/dev/ram0 elevator=deadline rootwait spidev.bufsiz=65536 androidboot.hardware=rpi3 androidboot.selinux=permissive cma=320M video=HDMI-A-1:1280x720@60D
