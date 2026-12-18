@@ -46,6 +46,10 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/ramdisk/init.rpi3.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.rpi3.usb.rc \
     $(DEVICE_PATH)/ramdisk/ueventd.rpi3.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
 
+# Display mode from /boot/resolution.txt
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/scripts/rpi_resolution.sh:$(TARGET_COPY_OUT_VENDOR)/bin/rpi_resolution.sh
+
 $(call inherit-product, device/brcm/rpi-common/device-common.mk)
 
 # Boot debugging (see debug/init.debuglog.rc)
