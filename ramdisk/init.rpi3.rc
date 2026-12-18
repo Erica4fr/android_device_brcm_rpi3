@@ -26,6 +26,11 @@ on post-fs-data
     setprop vold.post_fs_data_done 1
 
 on boot
+    # Keep V3D powered. On runtime resume, vc4 (4.19) reallocates its 16 MB
+    # binner BO from CMA, which fails once CMA is fragmented
+    # ("Failed to allocate memory for tile binning") and breaks EGL.
+    write /sys/devices/platform/soc/3fc00000.v3d/power/control on
+
     # Add a cpuset for the camera daemon
     # We want all cores for camera
     mkdir /dev/cpuset/camera-daemon
