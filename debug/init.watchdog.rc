@@ -1,0 +1,12 @@
+# Hardware watchdog for debug builds. If the system freezes, watchdogd stops
+# petting /dev/watchdog and bcm2835-wdt resets the board after 15 s (the
+# chip maximum). It is a warm reset, so the ramoops region set in cmdline.txt
+# keeps the last kernel console in /sys/fs/pstore.
+# Enabled only when cmdline.txt has androidboot.debuglog=1.
+on init && property:ro.boot.debuglog=1
+    start watchdogd
+
+service watchdogd /system/bin/watchdogd 5 10
+    seclabel u:r:watchdogd:s0
+    disabled
+    oneshot
