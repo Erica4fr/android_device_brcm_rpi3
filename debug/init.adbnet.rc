@@ -1,0 +1,16 @@
+# adb over the network (TCP 5555), for boards without USB device mode.
+# Enabled only when cmdline.txt has androidboot.adbnet=1. ro.adb.secure stays 1,
+# so every new computer must be allowed on screen.
+# Runs before load_persist_props_action and zygote: AdbService reads
+# persist.sys.usb.config when system_server starts, and init.usb.rc starts
+# adbd on boot from that same property.
+on post-fs-data && property:ro.boot.adbnet=1
+    setprop service.adb.tcp.port 5555
+    setprop persist.sys.usb.config adb
+
+# Same as Developer options > Rooted debugging, which adb_root reads from
+# /data/adbroot/enabled when it starts (class main, after post-fs-data).
+# Still limited to authorized computers.
+on post-fs-data && property:ro.boot.adbnet=1
+    mkdir /data/adbroot 0700 root root
+    write /data/adbroot/enabled 1

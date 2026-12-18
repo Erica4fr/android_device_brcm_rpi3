@@ -51,4 +51,5 @@ $(call inherit-product, device/brcm/rpi-common/device-common.mk)
 # Boot debugging (see debug/init.debuglog.rc)
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/debug/init.debuglog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.debuglog.rc \
-    $(DEVICE_PATH)/debug/debuglog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/debuglog.sh
+    $(DEVICE_PATH)/debug/debuglog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/debuglog.sh \
+    $(DEVICE_PATH)/debug/init.adbnet.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.adbnet.rc
