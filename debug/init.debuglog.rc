@@ -1,0 +1,11 @@
+# Saves boot logs to the FAT boot partition, for boards without a serial cable.
+# Enabled only when cmdline.txt has androidboot.debuglog=1.
+on init && property:ro.boot.debuglog=1
+    start debuglog
+
+service debuglog /system/bin/sh /vendor/bin/debuglog.sh
+    user root
+    group root log
+    seclabel u:r:su:s0
+    disabled
+    oneshot
