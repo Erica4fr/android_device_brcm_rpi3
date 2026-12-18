@@ -36,7 +36,7 @@ disable_overscan=1
 
 # Graphics acceleration
 [gpio21=1]
-dtoverlay=vc4-kms-v3d,cma-256
+dtoverlay=vc4-kms-v3d,cma-256,nocomposite
 mask_gpu_interrupt0=0x400
 [all]
 
