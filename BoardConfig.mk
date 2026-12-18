@@ -29,6 +29,7 @@ TARGET_CPU_VARIANT := cortex-a53
 BOARD_KERNEL_IMAGE_NAME := zImage
 TARGET_KERNEL_CONFIG := lineageos_rpi3_defconfig
 TARGET_KERNEL_SOURCE := kernel/brcm/rpi-4.19
+TARGET_KERNEL_ADDITIONAL_CONFIG := lineageos_rpi3_debug.config
 
 # Graphics
 BOARD_GPU_DRIVERS := vc4
