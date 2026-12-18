@@ -31,6 +31,10 @@ on boot
     # ("Failed to allocate memory for tile binning") and breaks EGL.
     write /sys/devices/platform/soc/3fc00000.v3d/power/control on
 
+    # The Pi has no usable suspend: each attempt freezes userspace and then
+    # aborts (brcmfmac and usb fail to suspend). Hold a wakelock instead.
+    write /sys/power/wake_lock rpi_no_suspend
+
     # Add a cpuset for the camera daemon
     # We want all cores for camera
     mkdir /dev/cpuset/camera-daemon
