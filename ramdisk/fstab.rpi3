@@ -3,6 +3,6 @@
 # specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
 
 #<src>                            <mnt_point>  <type>  <mnt_flags and options>                             <fs_mgr_flags>
-/dev/block/by-name/userdata       /data        ext4    noatime,nosuid,nodev,nomblk_io_submit,errors=panic  wait,check,formattable,encryptable=footer
+/dev/block/mmcblk0p4              /data        ext4    noatime,nosuid,nodev,nomblk_io_submit,errors=panic  wait,check,formattable,encryptable=footer
 /devices/platform/soc/*.usb/usb*  auto         auto    defaults                                            voldmanaged=usb:auto
 /dev/block/zram0                  none         swap    defaults                                            zramsize=402653184
