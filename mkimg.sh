@@ -15,7 +15,7 @@ if [ -f $IMGNAME ]; then
 	echo "File $IMGNAME already exists!"
 else
 	echo "Creating image file $IMGNAME..."
-	dd if=/dev/zero of=$IMGNAME bs=1M count=$(echo "$IMGSIZE*1024" | bc)
+	dd if=/dev/zero of=$IMGNAME bs=1M count=$((IMGSIZE * 1024))
 	sync
 	echo "Creating partitions..."
 	(
