@@ -31,6 +31,13 @@ TARGET_KERNEL_CONFIG := lineageos_rpi3_defconfig
 TARGET_KERNEL_SOURCE := kernel/brcm/rpi-4.19
 TARGET_KERNEL_ADDITIONAL_CONFIG := lineageos_rpi3_debug.config
 
+# Bluetooth
+# The kernel drives the BCM43430A1 on the PL011 UART (hci_bcm over serdev,
+# with the firmware patch built in) and the btlinux HAL hands it to the
+# stack through the HCI user channel.
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_PATH)/bluetooth
+BOARD_HAVE_BLUETOOTH := true
+
 # Graphics
 BOARD_GPU_DRIVERS := vc4
 BOARD_USES_MINIGBM := true

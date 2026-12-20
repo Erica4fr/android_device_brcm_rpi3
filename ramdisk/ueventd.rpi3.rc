@@ -1,8 +1,7 @@
 # Bluetooth
-/dev/ttyAMA0                                                                 0660   bluetooth  bluetooth
 /dev/rfkill                                                                  0660   bluetooth  bluetooth
-/sys/devices/platform/soc/3f201000.serial/tty/ttyAMA0/hci0/rfkill1  state    0660   bluetooth  bluetooth
-/sys/devices/platform/soc/3f201000.serial/tty/ttyAMA0/hci0/rfkill1  type     0440   bluetooth  bluetooth
+/sys/devices/platform/soc/3f201000.serial/serial0/serial0-0/bluetooth/hci0/rfkill*  state  0660  bluetooth  bluetooth
+/sys/devices/platform/soc/3f201000.serial/serial0/serial0-0/bluetooth/hci0/rfkill*  type   0440  bluetooth  bluetooth
 
 # Camera
 /dev/video*                                                                  0660   system     camera
