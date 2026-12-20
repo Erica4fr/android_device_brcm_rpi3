@@ -24,7 +24,9 @@ dtoverlay=android-sdcard
 #dtoverlay=android-usb
 
 # Camera
-gpu_mem=128
+# With vc4-kms-v3d Linux drives the 3D core; the firmware only needs memory
+# for audio here (camera and hardware video decoding are not used)
+gpu_mem=64
 start_x=1
 
 # Display
