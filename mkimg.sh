@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 
 LINEAGEVERSION=lineage-17.1
 DATE=`date +%Y%m%d`
