@@ -58,6 +58,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml
 
+# Overlays
+# A 16:9 default wallpaper: the 1920x1920 one from Lineage costs 14 MB of
+# CMA for its surface alone, and vc4 has no other memory for the GPU.
+# A product overlay, so it wins over vendor/lineage/overlay/common.
+PRODUCT_PACKAGE_OVERLAYS += $(DEVICE_PATH)/overlay
+
 $(call inherit-product, device/brcm/rpi-common/device-common.mk)
 
 # Boot debugging (see debug/init.debuglog.rc)
