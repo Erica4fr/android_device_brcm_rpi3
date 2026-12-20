@@ -11,3 +11,7 @@ ro.hardware.gralloc=minigbm
 ro.hardware.hwcomposer=drm_minigbm
 ro.opengles.version=131072
 vendor.hwc.drm.scale_with_gpu=1
+# Compose on the GPU into the primary plane only. Scanning out a YUV video
+# layer on a vc4 overlay plane stalls the display (flip_done timed out)
+# until a cold boot.
+vendor.hwc.drm.use_overlay_planes=0
