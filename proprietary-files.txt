@@ -1,3 +1,7 @@
 # Bluetooth
 vendor/firmware/brcm/BCM4345C0.hcd
 vendor/firmware/brcm/BCM43430A1.hcd
+
+# Licences for the Wi-Fi and Bluetooth firmware
+vendor/firmware/brcm/LICENCE.broadcom_bcm43xx
+vendor/firmware/brcm/LICENCE.cypress
